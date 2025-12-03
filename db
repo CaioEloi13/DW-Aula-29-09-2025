@@ -1,0 +1,30 @@
+
+CREATE DATABASE opina;
+USE opina;
+
+-- Tabela usuarios
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    senha VARCHAR(255) NOT NULL
+);
+
+-- Tabela produtos
+CREATE TABLE produtos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(200) NOT NULL,
+    id_criador INT NOT NULL,
+    FOREIGN KEY (id_criador) REFERENCES usuarios(id)
+);
+
+-- Tabela comentarios
+CREATE TABLE comentarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    comentario TEXT NOT NULL,
+    id_produto INT NOT NULL,
+    id_comentador INT NOT NULL,
+    data_comentario DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_produto) REFERENCES produtos(id),
+    FOREIGN KEY (id_comentador) REFERENCES usuarios(id)
+);
